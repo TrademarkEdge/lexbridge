@@ -1,0 +1,346 @@
+.page {
+  min-height: 100vh;
+  background: #f7f3ea;
+}
+
+/* Hero */
+
+.hero {
+  padding: 80px 24px;
+  background: #103f43;
+  color: #ffffff;
+}
+
+.heroContainer {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.backLink {
+  display: inline-block;
+  margin-bottom: 32px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.backLink:hover {
+  color: #bd7958;
+}
+
+.category {
+  margin-bottom: 16px;
+  color: #bd7958;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.heroTitle {
+  max-width: 900px;
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-size: 58px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.subtitle {
+  max-width: 700px;
+  margin-top: 22px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.heroPrice {
+  margin-top: 30px;
+}
+
+.priceLabel {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+}
+
+.price {
+  margin-top: 5px;
+  color: #bd7958;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+/* Main Content */
+
+.contentSection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  gap: 50px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 75px 24px;
+}
+
+.content {
+  min-width: 0;
+}
+
+.contentBlock {
+  margin-bottom: 48px;
+}
+
+.sectionTitle {
+  margin: 0;
+  color: #103f43;
+  font-family: "Playfair Display", serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.paragraph {
+  margin-top: 20px;
+  color: #647477;
+  font-size: 15px;
+  line-height: 2;
+}
+
+.featureList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.featureItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  color: #647477;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.checkIcon {
+  flex-shrink: 0;
+  color: #bd7958;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Information Boxes */
+
+.infoBox {
+  margin-bottom: 32px;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid rgba(16, 63, 67, 0.1);
+  border-radius: 12px;
+}
+
+.infoBoxTitle {
+  margin: 0;
+  color: #103f43;
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.infoBoxText {
+  margin-top: 15px;
+  color: #647477;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.noteBox {
+  border-color: rgba(189, 121, 88, 0.3);
+}
+
+/* Sidebar */
+
+.sidebar {
+  min-width: 0;
+}
+
+.sidebarCard {
+  position: sticky;
+  top: 32px;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid rgba(16, 63, 67, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(9, 47, 51, 0.05);
+}
+
+.sidebarLabel {
+  color: #647477;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.sidebarPrice {
+  margin-top: 10px;
+  color: #bd7958;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.sidebarDescription {
+  margin-top: 18px;
+  color: #879493;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.sidebarActions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 13px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.primaryButton {
+  background: #103f43;
+  border: 1px solid #103f43;
+  color: #ffffff;
+}
+
+.primaryButton:hover {
+  background: #092f33;
+  border-color: #092f33;
+}
+
+.secondaryButton {
+  background: transparent;
+  border: 1px solid #bd7958;
+  color: #103f43;
+}
+
+.secondaryButton:hover {
+  background: #bd7958;
+  color: #ffffff;
+}
+
+.disclaimer {
+  margin-top: 24px;
+  color: #879493;
+  font-size: 11px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .contentSection {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .sidebarCard {
+    position: static;
+  }
+
+  .heroTitle {
+    font-size: 46px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 55px 20px;
+  }
+
+  .heroTitle {
+    font-size: 34px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+  }
+
+  .contentSection {
+    padding: 50px 20px;
+  }
+
+  .sectionTitle {
+    font-size: 27px;
+  }
+
+  .contentBlock {
+    margin-bottom: 38px;
+  }
+
+  .infoBox {
+    padding: 22px;
+  }
+
+  .infoBoxTitle {
+    font-size: 22px;
+  }
+
+  .sidebarCard {
+    padding: 23px;
+  }
+}
+
+.payWrap {
+  width: 100%;
+}
+
+/* PayButton ek <button> render karta hai, usay baqi buttons jaisa banata hai */
+.payWrap button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 50px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 2px solid #b86b3a;
+  background: #b86b3a;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.payWrap button:hover:not(:disabled) {
+  background: #9d5528;
+  border-color: #9d5528;
+  transform: translateY(-2px);
+}
+
+.payWrap button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.customPriceNote {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  opacity: 0.8;
+}

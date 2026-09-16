@@ -1317,3 +1317,314 @@ p {
     width: 100%;
   }
 }
+
+.service-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 16px 0 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.service-price-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.service-price strong {
+  font-size: 1.5rem;
+  color: var(--teal);
+}
+
+.service-type {
+  color: #b86b3a; /* copper */
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin: -4px 0 10px;
+}
+
+
+.service-type {
+  color: #b86b3a; /* copper */
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin: -4px 0 12px;
+}
+
+.service-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 16px 0 20px;
+}
+
+.service-price-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.75;
+}
+
+.service-price strong {
+  font-size: 1.8rem;
+}
+
+.service-detail-subheading {
+  margin: 28px 0 10px;
+  font-size: 1.3rem;
+}
+
+.service-detail-notes {
+  margin: 24px 0;
+  padding-left: 20px;
+  line-height: 1.9;
+  font-size: 0.95rem;
+}
+
+.service-detail-disclaimer {
+  display: block;
+  margin-top: 22px;
+  max-width: 720px;
+  opacity: 0.75;
+  line-height: 1.6;
+}
+
+/* ==========================================================
+   SERVICE DETAIL PAGE
+   ========================================================== */
+
+:root {
+  --sd-teal: var(--teal, #0f4c4a);
+  --sd-teal-dark: #0a3735;
+  --sd-ivory: #faf6ee;
+  --sd-copper: #b86b3a;
+  --sd-text: #1f2d2c;
+  --sd-muted: var(--muted, #5b6b69);
+  --sd-border: rgba(15, 76, 74, 0.14);
+}
+
+.service-detail-hero {
+  background: linear-gradient(180deg, var(--sd-ivory) 0%, #ffffff 100%);
+  padding: 56px 0 96px;
+  color: var(--sd-text);
+}
+
+.service-detail-hero .container {
+  max-width: 880px;
+}
+
+/* ---------- Back link ---------- */
+.service-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--sd-teal);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.service-back:hover {
+  color: var(--sd-copper);
+  transform: translateX(-3px);
+}
+
+/* ---------- Badge, eyebrow, heading ---------- */
+.service-badge {
+  display: inline-block;
+  margin: 28px 0 16px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--sd-teal);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.service-detail-hero .eyebrow {
+  margin: 0 0 10px;
+  color: var(--sd-copper);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.service-detail-hero h1 {
+  margin: 0 0 10px;
+  color: var(--sd-teal);
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  line-height: 1.15;
+}
+
+.service-type {
+  margin: 0 0 24px;
+  color: var(--sd-copper);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+/* ---------- Price box ---------- */
+.service-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 32px;
+  padding: 14px 24px;
+  background: #ffffff;
+  border: 1px solid var(--sd-border);
+  border-left: 4px solid var(--sd-copper);
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(15, 76, 74, 0.06);
+}
+
+.service-price-label {
+  color: var(--sd-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.service-price strong {
+  color: var(--sd-teal);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* ---------- Body text ---------- */
+.service-detail-description {
+  max-width: 760px;
+  margin: 0 0 18px;
+  color: var(--sd-text);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.service-detail-subheading {
+  margin: 36px 0 12px;
+  padding-top: 28px;
+  border-top: 1px solid var(--sd-border);
+  color: var(--sd-teal);
+  font-size: 1.4rem;
+}
+
+/* ---------- Notes list ---------- */
+.service-detail-notes {
+  margin: 28px 0 32px;
+  padding: 20px 24px 20px 44px;
+  background: rgba(15, 76, 74, 0.05);
+  border-radius: 12px;
+  color: var(--sd-text);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.service-detail-notes li::marker {
+  color: var(--sd-copper);
+}
+
+.service-detail-notes li + li {
+  margin-top: 4px;
+}
+
+/* ---------- Action buttons ---------- */
+.service-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin: 8px 0 0;
+}
+
+.service-detail-actions .button-secondary,
+.service-detail-actions button,
+.service-detail-actions .button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 30px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Request a Consultation (outlined) */
+.service-detail-actions .button-secondary {
+  background: transparent;
+  color: var(--sd-teal);
+  border: 2px solid var(--sd-teal);
+}
+
+.service-detail-actions .button-secondary:hover {
+  background: var(--sd-teal);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Get Started / Pay (PayButton renders a <button>) */
+.service-detail-actions button {
+  background: var(--sd-copper);
+  color: #ffffff;
+  border: 2px solid var(--sd-copper);
+}
+
+.service-detail-actions button:hover:not(:disabled) {
+  background: #9d5528;
+  border-color: #9d5528;
+  transform: translateY(-2px);
+}
+
+.service-detail-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- Disclaimer ---------- */
+.service-detail-disclaimer {
+  display: block;
+  max-width: 760px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--sd-border);
+  color: var(--sd-muted);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .service-detail-hero {
+    padding: 36px 0 64px;
+  }
+
+  .service-price {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .service-detail-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .service-detail-actions .button-secondary,
+  .service-detail-actions button {
+    width: 100%;
+  }
+
+  .service-detail-notes {
+    padding: 16px 18px 16px 36px;
+  }
+}

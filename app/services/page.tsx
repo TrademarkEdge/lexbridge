@@ -2,6 +2,7 @@
 import Link from "next/link";
 import QuickContact from "@/app/components/ContactSection";
 import { categories } from "@/app/Data/categories";
+import ServicesCatalog from "@/app/components/services/ServicesCatalog";
 
 const deliverables = [
   "Initial review of the information and supporting materials provided",
@@ -68,109 +69,21 @@ export default function ServicesPage() {
       </section>
 
       <section className="section-padding">
-        <div className="container">
-          <div className="section-heading">
-            <p className="eyebrow">OUR CORE SERVICES</p>
-            <h2>Specialist support for complex immigration matters.</h2>
-            <p>
-              Each engagement is assessed individually. The service,
-              documentation and scope of work are agreed before preparation
-              begins.
-            </p>
-          </div>
+  <div className="container">
+    <div className="section-heading">
+      <p className="eyebrow">OUR CORE SERVICES</p>
 
-          <div className="service-grid">
-            <article className="service-card">
-              <div className="service-icon">⚖</div>
-              <p className="eyebrow">01 · EXPERT ANALYSIS</p>
-              <h3>Expert Opinion Letters</h3>
-              <p>
-                Expert opinions provide professional analysis of an
-                applicant's qualifications, achievements, work or proposed
-                endeavor. Where appropriate, we coordinate with suitably
-                qualified experts whose opinions are grounded in the
-                materials reviewed and their genuine professional expertise.
-              </p>
-              <p><strong>Starting price: $625</strong></p>
-              <Link href="/pricing" className="text-link">
-                View expert opinion pricing →
-              </Link>
-            </article>
+      <h2>Specialist support for complex immigration matters.</h2>
 
-            <article className="service-card">
-              <div className="service-icon">▤</div>
-              <p className="eyebrow">02 · PETITION DOCUMENTATION</p>
-              <h3>Full Case Packet Preparation</h3>
-              <p>
-                Attorney-directed support involving case research, petition
-                documentation, evidence mapping, supporting letters,
-                exhibit organisation and preparation of an organised
-                case packet for attorney review.
-              </p>
-              <p><strong>Starting price: $1,750</strong></p>
-              <Link href="/pricing" className="text-link">
-                View case preparation pricing →
-              </Link>
-            </article>
+      <p>
+        Professional evaluations, expert opinion letters and
+        immigration documentation support for employment-based cases.
+      </p>
+    </div>
 
-            <article className="service-card">
-              <div className="service-icon">✍</div>
-              <p className="eyebrow">03 · PROFESSIONAL TESTIMONY</p>
-              <h3>Recommendation Letters</h3>
-              <p>
-                Drafting assistance for recommendation letters based on
-                genuine recommender knowledge, documented achievements
-                and the specific purpose of the immigration petition.
-              </p>
-              <Link href="/pricing" className="text-link">
-                Discuss your requirements →
-              </Link>
-            </article>
-
-            <article className="service-card">
-              <div className="service-icon">⌕</div>
-              <p className="eyebrow">04 · RESPONSE DOCUMENTATION</p>
-              <h3>RFE & NOID Support</h3>
-              <p>
-                Research, issue identification, evidence mapping and
-                supporting documentation assistance for requests for
-                evidence and notices of intent to deny.
-              </p>
-              <Link href="/pricing" className="text-link">
-                Discuss your requirements →
-              </Link>
-            </article>
-
-            <article className="service-card">
-              <div className="service-icon">◎</div>
-              <p className="eyebrow">05 · QUALIFICATIONS</p>
-              <h3>Credential Evaluations</h3>
-              <p>
-                Coordination of academic credential evaluation services
-                and supporting documentation for relevant employment-based
-                immigration matters.
-              </p>
-              <Link href="/pricing" className="text-link">
-                Discuss your requirements →
-              </Link>
-            </article>
-
-            <article className="service-card">
-              <div className="service-icon">▣</div>
-              <p className="eyebrow">06 · OCCUPATIONAL ANALYSIS</p>
-              <h3>Position Evaluations</h3>
-              <p>
-                Research and documentation support examining occupational
-                duties, position requirements and qualifications in
-                relevant employment-based matters.
-              </p>
-              <Link href="/pricing" className="text-link">
-                Discuss your requirements →
-              </Link>
-            </article>
-          </div>
-        </div>
-      </section>
+    <ServicesCatalog />
+  </div>
+</section>
 
       <section className="attorney-section section-padding">
         <div className="container attorney-grid">
@@ -205,23 +118,29 @@ export default function ServicesPage() {
           </div>
 
           <div className="service-grid">
-  {categories.map((category) => (
-  <article className="service-card" key={category.code}>
-    <p className="eyebrow">{category.code}</p>
+            {categories.map((category) => (
+              <article className="service-card" key={category.code}>
+                <p className="eyebrow">{category.code}</p>
 
-    <h3>{category.title}</h3>
+                <h3>{category.title}</h3>
+                <p className="service-type">{category.serviceType}</p>
 
-    <p>{category.description}</p>
+                <p>{category.description}</p>
 
-    <Link
-      href={`/services/${category.slug}`}
-      className="text-link"
-    >
-      Explore Service →
-    </Link>
-  </article>
-))}
-</div>
+                <div className="service-price">
+                  <span className="service-price-label">Starting from</span>
+                  <strong>{category.price}</strong>
+                </div>
+
+                <Link
+                  href={`/services/${category.slug}`}
+                  className="text-link"
+                >
+                  Explore Service →
+                </Link>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

@@ -1,0 +1,133 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 30px 26px;
+  background: #ffffff;
+  border: 1px solid #e7eeeb;
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(9, 47, 51, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #bd7958;
+  box-shadow: 0 16px 35px rgba(9, 47, 51, 0.11);
+}
+
+.category {
+  display: inline-block;
+  width: fit-content;
+  margin-bottom: 16px;
+  padding: 6px 12px;
+  background: #f7f3ea;
+  color: #bd7958;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0 0 14px;
+  color: #103f43;
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.description {
+  margin-bottom: 22px;
+  color: #647477;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.priceWrapper {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid #e9eeec;
+}
+
+.priceLabel {
+  display: block;
+  margin-bottom: 5px;
+  color: #879493;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.price {
+  color: #103f43;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.priceNote {
+  margin-top: 5px;
+  color: #879493;
+  font-size: 12px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 18px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.primaryButton {
+  background: #103f43;
+  color: #ffffff;
+  border: 1px solid #103f43;
+}
+
+.primaryButton:hover {
+  background: #092f33;
+  border-color: #092f33;
+}
+
+.secondaryButton {
+  background: transparent;
+  color: #103f43;
+  border: 1px solid #d5dfdc;
+}
+
+.secondaryButton:hover {
+  background: #f7f3ea;
+  border-color: #bd7958;
+  color: #103f43;
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: 25px 21px;
+  }
+
+  .title {
+    font-size: 21px;
+  }
+
+  .price {
+    font-size: 23px;
+  }
+}

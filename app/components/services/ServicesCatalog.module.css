@@ -1,0 +1,66 @@
+.catalog {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  width: 100%;
+}
+
+.category {
+  width: 100%;
+}
+
+.categoryHeader {
+  margin-bottom: 32px;
+}
+
+.categoryTitle {
+  font-family: "Playfair Display", serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #103f43;
+  margin: 0;
+}
+
+.categoryAccent {
+  width: 64px;
+  height: 4px;
+  margin-top: 14px;
+  border-radius: 20px;
+  background: #bd7958;
+}
+
+.serviceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 992px) {
+  .serviceGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .categoryTitle {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .catalog {
+    gap: 55px;
+  }
+
+  .serviceGrid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .categoryTitle {
+    font-size: 27px;
+  }
+
+  .categoryHeader {
+    margin-bottom: 24px;
+  }
+}

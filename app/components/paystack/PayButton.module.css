@@ -1,0 +1,141 @@
+.container {
+  width: 100%;
+  max-width: 460px;
+  padding: 24px;
+  border: 1px solid rgba(107, 114, 128, 0.3);
+  border-radius: 16px;
+  background: rgba(107, 114, 128, 0.05);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+}
+
+.heading {
+  margin-bottom: 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.description {
+  margin-bottom: 20px;
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.inputWrapper {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.mailIcon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.input {
+  width: 100%;
+  padding: 14px 14px 14px 44px;
+  border: 1.5px solid rgba(107, 114, 128, 0.4);
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 150ms, box-shadow 150ms;
+}
+
+.input:focus {
+  border-color: var(--navy, #12263a);
+  box-shadow: 0 0 0 4px rgba(107, 114, 128, 0.2);
+}
+
+.inputError {
+  border-color: #dc2626;
+}
+
+.button {
+  display: inline-flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: 2px solid var(--navy, #12263a);
+  border-radius: 8px;
+  background: var(--navy, #12263a);
+  color: white;
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 150ms, border-color 150ms;
+}
+
+.button:hover {
+  background: var(--blue, #1d4ed8);
+  border-color: var(--blue, #1d4ed8);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.outlineButton {
+  background: transparent;
+  color: var(--navy, #12263a);
+}
+
+.outlineButton:hover {
+  background: #e4f1ed;
+  border-color: var(--navy, #12263a);
+}
+
+.button:focus-visible {
+  outline: 3px solid #f0b429;
+  outline-offset: 2px;
+}
+
+.arrow {
+  transition: transform 150ms;
+}
+
+.button:hover .arrow {
+  transform: translateX(4px);
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+.error {
+  margin-top: 10px;
+  padding: 0 2px;
+  color: #dc2626;
+  font-size: 14px;
+}
+
+.securityInfo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 16px;
+  font-size: 12px;
+  opacity: 0.65;
+}
+
+.securityItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
