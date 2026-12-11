@@ -2,11 +2,14 @@
 "use client";
 
 import { useState } from "react";
+import { Upload } from "lucide-react";
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [preview, setPreview] = useState<string | null>(null);
+const [fileName, setFileName] = useState("");
 
 const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
   e.preventDefault();
@@ -16,25 +19,20 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
 
   const formData = new FormData(e.currentTarget);
 
-  const data = Object.fromEntries(formData.entries());
-
   try {
     const response = await fetch("/api/contact", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
+      body: formData,
     });
 
     const result = await response.json();
+    
 
     if (!response.ok) {
       throw new Error(result.error);
     }
 
     setSubmitted(true);
-
   } catch (err) {
     setError(
       err instanceof Error ? err.message : "Something went wrong."
@@ -139,7 +137,132 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
                       <option value="Other">Other</option>
                     </select>
                   </label>
+                  <label style={{ display: "block" }}>
+  Attach an image (Optional)
 
+  <div
+    style={{
+      marginTop: 8,
+      border: "1px dashed #B8924A",
+      borderRadius: 10,
+      padding: 16,
+      background: "#fafafa",
+    }}
+  >
+    <input
+      type="file"
+      name="attachment"
+      accept="image/jpeg,image/png,image/webp, application/pdf, application/msword, application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      style={{ display: "none" }}
+      id="imageUpload"
+      onChange={(e) => {
+        const file = e.target.files?.[0];
+
+        if (!file) return;
+
+        if (file.size > 2 * 1024 * 1024) {
+          setError("Image size must be less than 2 MB.");
+          e.target.value = "";
+          return;
+        }
+
+        setError("");
+        setFileName(file.name);
+        setPreview(URL.createObjectURL(file));
+      }}
+    />
+
+    <label
+      htmlFor="imageUpload"
+      style={{
+        cursor: "pointer",
+        display: "flex",
+        alignItems: "center",
+        gap: 12,
+      }}
+    >
+      <Upload size={28} color="#B8924A" strokeWidth={2} />
+
+      <div>
+        <strong style={{ color: "#0F1F3D" }}>
+          Click to upload image
+        </strong>
+
+        <p style={{ fontSize: 12, margin: "4px 0 0", color: "#777" }}>
+          JPG, PNG or WEBP (Max 2 MB)
+        </p>
+      </div>
+    </label>
+
+    {preview && (
+      <div
+        style={{
+          marginTop: 16,
+          display: "flex",
+          alignItems: "center",
+          gap: 12,
+          padding: 10,
+          background: "#fff",
+          border: "1px solid #ddd",
+          borderRadius: 8,
+        }}
+      >
+        <img
+          src={preview}
+          alt="Selected image preview"
+          style={{
+            width: 65,
+            height: 65,
+            objectFit: "cover",
+            borderRadius: 6,
+          }}
+        />
+
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <strong
+            style={{
+              fontSize: 13,
+              display: "block",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {fileName}
+          </strong>
+
+          <small style={{ color: "green" }}>
+            Image selected
+          </small>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => {
+            setPreview(null);
+            setFileName("");
+
+            const input = document.getElementById(
+              "imageUpload"
+            ) as HTMLInputElement;
+
+            input.value = "";
+          }}
+          style={{
+            border: "none",
+            background: "#fee2e2",
+            color: "#dc2626",
+            borderRadius: 6,
+            padding: "7px 10px",
+            cursor: "pointer",
+          }}
+        >
+          ✕
+        </button>
+      </div>
+    )}
+  </div>
+</label>
                   <label>
                     Tell us briefly about your requirements
                     <textarea

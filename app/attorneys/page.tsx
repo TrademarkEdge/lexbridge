@@ -1,3 +1,4 @@
+import QuickContact from "@/app/components/ContactSection";
 
 export default function AttorneysPage() {
   const services = [
@@ -125,9 +126,10 @@ export default function AttorneysPage() {
         </div>
       </section>
 
-      <section className="contact-section">
-        <div className="container">
-          <p className="eyebrow">LET'S WORK TOGETHER</p>
+      <section className="contact-section" id="contact">
+        <div className="container contact-grid">
+          <div className="contact-info">
+            <p className="eyebrow">LET'S WORK TOGETHER</p>
           <h2>Looking for a documentation support partner?</h2>
           <p>
             Tell us about your firm's requirements and the
@@ -139,6 +141,14 @@ export default function AttorneysPage() {
           >
             info@lexbridgeevaluations.com
           </a>
+          </div>
+          <QuickContact
+                  asSection={false}
+                  eyebrow=""
+                  title=""
+                  description=""
+                  source="home-page"
+                />
         </div>
       </section>
 

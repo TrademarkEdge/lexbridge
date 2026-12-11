@@ -1,5 +1,7 @@
 
 import Link from "next/link";
+import QuickContact from "@/app/components/ContactSection";
+
 
 const categories = [
   {
@@ -286,9 +288,10 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="contact-section">
-        <div className="container">
-          <p className="eyebrow">LET'S DISCUSS YOUR MATTER</p>
+      <section className="contact-section" id="contact">
+        <div className="container contact-grid">
+          <div className="contact-info">
+            <p className="eyebrow">LET'S DISCUSS YOUR MATTER</p>
           <h2>Find the right support for your case.</h2>
           <p style={{ color: "#E1E9E6", marginTop: 18 }}>
             Contact us with a brief description of the service you require.
@@ -300,7 +303,17 @@ export default function ServicesPage() {
           >
             info@lexbridgeevaluations.com
           </a>
-        </div>
+          </div>
+        <div className="contact-form-card">
+              <QuickContact
+                asSection={false}
+                eyebrow=""
+                title=""
+                description=""
+                source="home-page"
+                />
+            </div>
+                </div>
       </section>
 
       <footer className="site-footer">

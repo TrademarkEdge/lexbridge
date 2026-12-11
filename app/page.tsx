@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import QuickContact from "@/app/components/ContactSection";
 
 const visaCategories = [
   {
@@ -373,23 +374,32 @@ export default function Home() {
       </section>
 
       <section className="contact-section" id="contact">
-        <div className="container">
-          <p className="eyebrow">START A CONVERSATION</p>
-          <h2>Let's discuss your immigration documentation needs.</h2>
-          <p style={{ color: "#E1E9E6", marginTop: 18 }}>
-            Whether you are an individual seeking professional evaluation
-            services or an attorney looking for dedicated case support,
-            we welcome your enquiry.
-          </p>
+  <div className="container contact-grid">
+    <div className="contact-info">
+      <p className="eyebrow">START A CONVERSATION</p>
+      <h2>Let's discuss your immigration documentation needs.</h2>
+      <p style={{ color: "#E1E9E6", marginTop: 18 }}>
+        Whether you are an individual seeking professional evaluation
+        services or an attorney looking for dedicated case support,
+        we welcome your enquiry.
+      </p>
 
-          <a
-            href="mailto:info@lexbridgeevaluations.com"
-            className="email-link"
-          >
-            info@lexbridgeevaluations.com
-          </a>
-        </div>
-      </section>
+      <a href="mailto:info@lexbridgeevaluations.com" className="email-link">
+        info@lexbridgeevaluations.com
+      </a>
+    </div>
+
+    <div className="contact-form-card">
+      <QuickContact
+        asSection={false}
+        eyebrow=""
+        title=""
+        description=""
+        source="home-page"
+      />
+    </div>
+  </div>
+</section>
 
       <footer className="site-footer">
         <div className="container">

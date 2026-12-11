@@ -1,3 +1,4 @@
+import QuickContact from "@/app/components/ContactSection";
 
 export default function PracticeAreasPage() {
   const areas = [
@@ -71,8 +72,9 @@ export default function PracticeAreasPage() {
             ))}
           </div>
 
-          <section className="contact-section" style={{ marginTop: 48 }}>
-            <div className="container">
+          <section className="contact-section" id="contact">
+           <div className="container contact-grid">
+              <div className="contact-info">
               <h2>Need support with an immigration matter?</h2>
               <p>
                 Contact us to discuss the category, documentation
@@ -84,6 +86,16 @@ export default function PracticeAreasPage() {
               >
                 info@lexbridgeevaluations.com
               </a>
+              </div>
+              <div className="contact-form-card">
+                    <QuickContact
+                      asSection={false}
+                      eyebrow=""
+                      title=""
+                      description=""
+                      source="home-page"
+                    />
+                  </div>
             </div>
           </section>
 

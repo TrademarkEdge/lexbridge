@@ -1,4 +1,4 @@
-
+import QuickContact from "@/app/components/ContactSection";
 export default function AboutPage() {
   return (
     <main>
@@ -107,9 +107,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="contact-section">
-        <div className="container">
-          <p className="eyebrow">CONNECT WITH LEXBRIDGE</p>
+      <section className="contact-section" id="contact">
+  <div className="container contact-grid">
+          <div className="contact-info">
+            <p className="eyebrow">CONNECT WITH LEXBRIDGE</p>
           <h2>Let's discuss how we can support your work.</h2>
           <p>
             Contact us to discuss your documentation or
@@ -121,6 +122,14 @@ export default function AboutPage() {
           >
             info@lexbridgeevaluations.com
           </a>
+          </div>
+          <QuickContact
+                  asSection={false}
+                  eyebrow=""
+                  title=""
+                  description=""
+                  source="home-page"
+                />
         </div>
       </section>
 
