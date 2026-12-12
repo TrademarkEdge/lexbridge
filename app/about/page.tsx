@@ -123,13 +123,15 @@ export default function AboutPage() {
             info@lexbridgeevaluations.com
           </a>
           </div>
-          <QuickContact
-                  asSection={false}
-                  eyebrow=""
-                  title=""
-                  description=""
-                  source="home-page"
-                />
+          <div className="contact-form-card">
+                        <QuickContact
+                          asSection={false}
+                          eyebrow=""
+                          title=""
+                          description=""
+                          source="home-page"
+                          />
+                      </div>
         </div>
       </section>
 

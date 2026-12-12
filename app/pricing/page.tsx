@@ -1,3 +1,4 @@
+import QuickContact from "@/app/components/ContactSection";
 
 export default function PricingPage() {
   return (
@@ -73,9 +74,10 @@ export default function PricingPage() {
             </div>
           </div>
 
-          <section className="contact-section">
-            <div className="container">
-              <h2>Let's discuss your requirements.</h2>
+          <section className="contact-section" id="contact">
+            <div className="container contact-grid">
+              <div className="contact-info">
+                <h2>Let's discuss your requirements.</h2>
               <p>
                 Final scope, timelines and applicable fees are
                 confirmed before an engagement begins.
@@ -86,6 +88,17 @@ export default function PricingPage() {
               >
                 info@lexbridgeevaluations.com
               </a>
+              </div>
+              <div className="contact-form-card">
+                            <QuickContact
+                              asSection={false}
+                              eyebrow=""
+                              title=""
+                              description=""
+                              source="home-page"
+                              />
+                          </div>
+
             </div>
           </section>
 

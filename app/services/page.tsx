@@ -1,46 +1,7 @@
 
 import Link from "next/link";
 import QuickContact from "@/app/components/ContactSection";
-
-
-const categories = [
-  {
-    code: "EB-1A",
-    title: "Extraordinary Ability",
-    description:
-      "Expert opinion support addressing professional achievements, recognition, original contributions and the applicant's field of expertise.",
-  },
-  {
-    code: "EB-1B",
-    title: "Outstanding Researchers and Professors",
-    description:
-      "Professional opinion support addressing research contributions, academic standing and recognition within the relevant field.",
-  },
-  {
-    code: "EB-1C",
-    title: "Multinational Executives and Managers",
-    description:
-      "Documentation and research support concerning managerial and executive experience and relevant organisational roles.",
-  },
-  {
-    code: "EB-2 NIW",
-    title: "National Interest Waiver",
-    description:
-      "Expert opinion and research support addressing the proposed endeavor, professional qualifications and relevant considerations under the Dhanasar framework.",
-  },
-  {
-    code: "O-1",
-    title: "Individuals of Extraordinary Ability or Achievement",
-    description:
-      "Professional opinions and supporting documentation addressing an individual's record of achievement and recognition.",
-  },
-  {
-    code: "H-1B",
-    title: "Specialty Occupation",
-    description:
-      "Position-related research and documentation support addressing occupational duties, qualifications and specialty occupation considerations.",
-  },
-];
+import { categories } from "@/app/Data/categories";
 
 const deliverables = [
   "Initial review of the information and supporting materials provided",
@@ -244,25 +205,23 @@ export default function ServicesPage() {
           </div>
 
           <div className="service-grid">
-            {categories.map((category) => (
-              <article className="service-card" key={category.code}>
-                <p className="eyebrow">{category.code}</p>
-                <h3>{category.title}</h3>
-                <p>{category.description}</p>
-                <a
-                  href={`mailto:info@lexbridgeevaluations.com?subject=${encodeURIComponent(category.code + " enquiry")}`}
-                  style={{
-                    color: "var(--copper)",
-                    fontWeight: 700,
-                    display: "inline-block",
-                    marginTop: 18,
-                  }}
-                >
-                  Enquire about this category →
-                </a>
-              </article>
-            ))}
-          </div>
+  {categories.map((category) => (
+  <article className="service-card" key={category.code}>
+    <p className="eyebrow">{category.code}</p>
+
+    <h3>{category.title}</h3>
+
+    <p>{category.description}</p>
+
+    <Link
+      href={`/services/${category.slug}`}
+      className="text-link"
+    >
+      Explore Service →
+    </Link>
+  </article>
+))}
+</div>
         </div>
       </section>
 
