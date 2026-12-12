@@ -3,11 +3,20 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Upload, FileText, X } from "lucide-react";
 
-const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2 MB
-const ALLOWED_EXTENSIONS = ["jpg", "jpeg", "png", "webp", "pdf", "doc", "docx"];
+const ALLOWED_EXTENSIONS = [
+  "jpg",
+  "jpeg",
+  "png",
+  "webp",
+  "pdf",
+  "doc",
+  "docx",
+];
+
 const IMAGE_EXTENSIONS = ["jpg", "jpeg", "png", "webp"];
+
 const ACCEPT =
-  ".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx,image/jpeg,image/png,image/webp,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+  ".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx";
 
 const ENQUIRY_TYPES = [
   "Individual client",
@@ -71,83 +80,210 @@ export default function QuickContact({
 
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
-  const [fileName, setFileName] = useState("");
-  const [preview, setPreview] = useState<string | null>(null);
-  const [fileError, setFileError] = useState("");
+  type SelectedFile = {
+  id: string;
+  file: File;
+  preview?: string;
+};
+
+const [files, setFiles] = useState<SelectedFile[]>([]);
+const [fileError, setFileError] = useState("");
+const [uploading, setUploading] = useState(false);
 
   const loading = status === "loading";
 
   // free the blob URL when it changes / on unmount
-  useEffect(() => {
-    return () => {
-      if (preview) URL.revokeObjectURL(preview);
-    };
-  }, [preview]);
 
-  const clearFile = () => {
-    setPreview(null);
-    setFileName("");
-    setFileError("");
-    if (fileRef.current) fileRef.current.value = "";
-  };
+  const clearFiles = () => {
+  files.forEach((item) => {
+    if (item.preview) {
+      URL.revokeObjectURL(item.preview);
+    }
+  });
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  setFiles([]);
+  setFileError("");
 
+  if (fileRef.current) {
+    fileRef.current.value = "";
+  }
+};
+
+const removeFile = (id: string) => {
+  setFiles((previous) => {
+    const selected = previous.find((item) => item.id === id);
+
+    if (selected?.preview) {
+      URL.revokeObjectURL(selected.preview);
+    }
+
+    return previous.filter((item) => item.id !== id);
+  });
+};
+
+  const handleFileChange = (
+  e: React.ChangeEvent<HTMLInputElement>
+) => {
+  const selectedFiles = Array.from(e.target.files || []);
+
+  if (!selectedFiles.length) return;
+
+  const validFiles: SelectedFile[] = [];
+  const errors: string[] = [];
+
+  for (const file of selectedFiles) {
     const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
 
     if (!ALLOWED_EXTENSIONS.includes(ext)) {
-      clearFile();
-      setFileError("Unsupported file type. Use JPG, PNG, WEBP, PDF, DOC or DOCX.");
-      return;
+      errors.push(`Unsupported file type: ${file.name}`);
+      continue;
     }
 
-    if (file.size > MAX_FILE_SIZE) {
-      clearFile();
-      setFileError("File is too large. Maximum size is 2 MB.");
-      return;
-    }
+    const isDuplicate = files.some(
+      (item) =>
+        item.file.name === file.name &&
+        item.file.size === file.size &&
+        item.file.lastModified === file.lastModified
+    );
 
-    setFileError("");
-    setFileName(file.name);
-    setPreview(IMAGE_EXTENSIONS.includes(ext) ? URL.createObjectURL(file) : null);
-  };
+    if (isDuplicate) continue;
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (loading) return;
+    const isImage = IMAGE_EXTENSIONS.includes(ext);
 
-    setStatus("loading");
-    setError("");
+    validFiles.push({
+      id: crypto.randomUUID(),
+      file,
+      preview: isImage ? URL.createObjectURL(file) : undefined,
+    });
+  }
 
-    const formData = new FormData(e.currentTarget);
-    if (source) formData.append("source", source);
+  setFiles((previous) => [...previous, ...validFiles]);
 
-    try {
-      const res = await fetch(endpoint, { method: "POST", body: formData });
-      const data = await res.json().catch(() => ({}));
+  setFileError(errors.join(", "));
 
-      if (!res.ok) {
-        throw new Error(data?.error || "Could not send your enquiry. Please try again.");
+  e.target.value = "";
+};
+
+  const handleSubmit = async (
+  e: React.FormEvent<HTMLFormElement>
+) => {
+  e.preventDefault();
+
+  if (loading) return;
+
+  setStatus("loading");
+  setError("");
+
+  const formData = new FormData(e.currentTarget);
+
+  if (source) {
+    formData.append("source", source);
+  }
+
+  try {
+    setUploading(true);
+
+    const uploadedFiles: {
+      name: string;
+      url: string;
+    }[] = [];
+
+    for (const item of files) {
+  const file = item.file;
+const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
+
+const signResponse = await fetch("/api/upload/sign", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ ext }),
+});
+
+      const signData = await signResponse.json();
+
+      if (!signResponse.ok) {
+        throw new Error(
+          signData.error || "Upload authorization failed."
+        );
       }
 
-      setStatus("success");
-      onSuccess?.();
-    } catch (err) {
-      setStatus("error");
-      setError(
-        err instanceof Error ? err.message : "Something went wrong. Please try again."
+      const cloudinaryForm = new FormData();
+
+      cloudinaryForm.append("file", file);
+      cloudinaryForm.append("api_key", signData.apiKey);
+      cloudinaryForm.append("timestamp", String(signData.timestamp));
+      cloudinaryForm.append("signature", signData.signature);
+      cloudinaryForm.append("folder", signData.folder);
+      cloudinaryForm.append("public_id", signData.publicId);
+
+      const uploadResponse = await fetch(
+        `https://api.cloudinary.com/v1_1/${signData.cloudName}/raw/upload`,
+        {
+          method: "POST",
+          body: cloudinaryForm,
+        }
+      );
+
+      const uploadData = await uploadResponse.json();
+
+      if (!uploadResponse.ok) {
+        throw new Error(
+          uploadData.error?.message || "File upload failed."
+        );
+      }
+
+      uploadedFiles.push({
+        name: file.name,
+        url: uploadData.secure_url,
+      });
+    }
+
+    setUploading(false);
+
+    formData.append(
+      "attachments",
+      JSON.stringify(uploadedFiles)
+    );
+
+    const res = await fetch(endpoint, {
+      method: "POST",
+      body: formData,
+    });
+
+    const data = await res.json().catch(() => ({}));
+
+    if (!res.ok) {
+      throw new Error(
+        data?.error || "Could not send your enquiry."
       );
     }
-  };
+
+    setStatus("success");
+    clearFiles();
+    onSuccess?.();
+
+  } catch (err) {
+    setStatus("error");
+
+    setError(
+      err instanceof Error
+        ? err.message
+        : "Something went wrong."
+    );
+  } finally {
+  setStatus((current) =>
+    current === "loading" ? "idle" : current
+  );
+
+  setUploading(false);
+}
+};
 
   const reset = () => {
-    formRef.current?.reset();
-    clearFile();
-    setError("");
-    setStatus("idle");
-  };
+  formRef.current?.reset();
+  clearFiles();
+  setError("");
+  setStatus("idle");
+};
 
   const content = (
     <div className={`qc ${className}`}>
@@ -248,68 +384,80 @@ export default function QuickContact({
           </label>
 
           {allowAttachment && (
-            <div className="qc-full">
-              <span className="qc-label">Attach a file (Optional)</span>
+  <div className="qc-full">
+    <span className="qc-label">Upload Documents (Optional)</span>
 
-              <div className="qc-upload">
-                <input
-                  ref={fileRef}
-                  id={id("file")}
-                  type="file"
-                  name="attachment"
-                  accept={ACCEPT}
-                  onChange={handleFileChange}
-                  className="qc-file-input"
-                />
+    <div className="qc-upload">
+      <input
+        ref={fileRef}
+        id={id("file")}
+        type="file"
+        multiple
+        accept={ACCEPT}
+        onChange={handleFileChange}
+        className="qc-file-input"
+      />
 
-                <label htmlFor={id("file")} className="qc-upload-label">
-                  <Upload size={28} color="#B8924A" strokeWidth={2} />
-                  <span>
-                    <strong>Click to upload a file</strong>
-                    <small>JPG, PNG, WEBP, PDF, DOC or DOCX (Max 2 MB)</small>
-                  </span>
-                </label>
+      <label htmlFor={id("file")} className="qc-upload-label">
+        <Upload size={28} color="#B8924A" strokeWidth={2} />
 
-                {fileName && (
-                  <div className="qc-preview">
-                    {preview ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={preview} alt="Selected file preview" />
-                    ) : (
-                      <div className="qc-doc-icon" aria-hidden="true">
-                        <FileText size={28} color="#0F1F3D" />
-                      </div>
-                    )}
+        <span>
+          <strong>Click to upload documents</strong>
+          <small>JPG, PNG, WEBP, PDF, DOC or DOCX</small>
+        </span>
+      </label>
 
-                    <div className="qc-preview-info">
-                      <strong>{fileName}</strong>
-                      <small>File selected</small>
-                    </div>
+      {files.map((item) => {
+  const file = item.file;
 
-                    <button
-                      type="button"
-                      onClick={clearFile}
-                      className="qc-remove"
-                      aria-label="Remove selected file"
-                    >
-                      <X size={16} />
-                    </button>
-                  </div>
-                )}
-              </div>
+  return (
+    <div className="qc-preview" key={item.id}>
+      {item.preview ? (
+        <img src={item.preview} alt={file.name} />
+      ) : (
+        <div className="qc-doc-icon">
+          <FileText size={28} color="#0F1F3D" />
+        </div>
+      )}
 
-              {fileError && (
-                <p className="qc-error" role="alert">
-                  {fileError}
-                </p>
-              )}
-            </div>
-          )}
+      <div className="qc-preview-info">
+        <strong>{file.name}</strong>
+        <small>Ready for upload</small>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => removeFile(item.id)}
+        className="qc-remove"
+        aria-label={`Remove ${file.name}`}
+      >
+        <X size={16} />
+      </button>
+    </div>
+  );
+})}
+    </div>
+
+    {fileError && (
+      <p className="qc-error" role="alert">
+        {fileError}
+      </p>
+    )}
+  </div>
+)}
 
           <div className="qc-full qc-actions">
-            <button className="button-primary" type="submit" disabled={loading}>
-              {loading ? "Sending..." : submitLabel}
-            </button>
+            <button
+  className="button-primary"
+  type="submit"
+  disabled={loading}
+>
+  {uploading
+    ? "Uploading Documents..."
+    : loading
+      ? "Sending Enquiry..."
+      : submitLabel}
+</button>
 
             {status === "error" && error && (
               <p className="qc-error" role="alert">

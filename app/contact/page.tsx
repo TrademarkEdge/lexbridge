@@ -10,6 +10,8 @@ export default function ContactPage() {
   const [error, setError] = useState("");
   const [preview, setPreview] = useState<string | null>(null);
 const [fileName, setFileName] = useState("");
+const [files, setFiles] = useState<File[]>([]);
+const [uploading, setUploading] = useState(false);
 
 const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
   e.preventDefault();
@@ -20,25 +22,86 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
   const formData = new FormData(e.currentTarget);
 
   try {
+    setUploading(true);
+
+    const uploadedFiles: {
+      name: string;
+      url: string;
+    }[] = [];
+
+    // Upload files one by one
+    for (const file of files) {
+  const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
+
+  // Generate secure signature
+  const signResponse = await fetch("/api/upload/sign", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ext }),
+  });
+
+      const signData = await signResponse.json();
+
+      if (!signResponse.ok) {
+        throw new Error(signData.error || "Upload authorization failed.");
+      }
+
+      const cloudinaryForm = new FormData();
+
+      cloudinaryForm.append("file", file);
+      cloudinaryForm.append("api_key", signData.apiKey);
+      cloudinaryForm.append("timestamp", String(signData.timestamp));
+      cloudinaryForm.append("signature", signData.signature);
+      cloudinaryForm.append("folder", signData.folder);
+      cloudinaryForm.append("public_id", signData.publicId);
+
+      // Upload directly to Cloudinary
+      const uploadResponse = await fetch(
+        `https://api.cloudinary.com/v1_1/${signData.cloudName}/raw/upload`,
+        {
+          method: "POST",
+          body: cloudinaryForm,
+        }
+      );
+
+      const uploadData = await uploadResponse.json();
+
+      if (!uploadResponse.ok) {
+        throw new Error(uploadData.error?.message || "File upload failed.");
+      }
+
+      uploadedFiles.push({
+        name: file.name,
+        url: uploadData.secure_url,
+      });
+    }
+
+    setUploading(false);
+
+    // Send form and uploaded file links to contact API
+    formData.delete("attachment");
+    formData.append("attachments", JSON.stringify(uploadedFiles));
+
     const response = await fetch("/api/contact", {
       method: "POST",
       body: formData,
     });
 
     const result = await response.json();
-    
 
     if (!response.ok) {
-      throw new Error(result.error);
+      throw new Error(result.error || "Something went wrong.");
     }
 
     setSubmitted(true);
+    setFiles([]);
   } catch (err) {
     setError(
       err instanceof Error ? err.message : "Something went wrong."
     );
   } finally {
     setLoading(false);
+    setUploading(false);
   }
 };
 
@@ -137,131 +200,69 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
                       <option value="Other">Other</option>
                     </select>
                   </label>
-                  <label style={{ display: "block" }}>
-  Attach an image (Optional)
+                  <label>
+  Upload Documents (Optional)
 
-  <div
-    style={{
-      marginTop: 8,
-      border: "1px dashed #B8924A",
-      borderRadius: 10,
-      padding: 16,
-      background: "#fafafa",
+  <input
+    type="file"
+    name="attachment"
+    multiple
+    accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx"
+    onChange={(e) => {
+      const selectedFiles = Array.from(e.target.files || []);
+
+      setFiles((previous) => [
+        ...previous,
+        ...selectedFiles,
+      ]);
+
+      e.target.value = "";
     }}
-  >
-    <input
-      type="file"
-      name="attachment"
-      accept="image/jpeg,image/png,image/webp, application/pdf, application/msword, application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-      style={{ display: "none" }}
-      id="imageUpload"
-      onChange={(e) => {
-        const file = e.target.files?.[0];
+    style={{
+      display: "block",
+      width: "100%",
+      marginTop: 10,
+      padding: 12,
+      border: "1px dashed #BD7958",
+      borderRadius: 8,
+    }}
+  />
 
-        if (!file) return;
+  <small>
+    Select multiple documents (PDF, Word, JPG, PNG).
+  </small>
 
-        if (file.size > 2 * 1024 * 1024) {
-          setError("Image size must be less than 2 MB.");
-          e.target.value = "";
-          return;
-        }
-
-        setError("");
-        setFileName(file.name);
-        setPreview(URL.createObjectURL(file));
-      }}
-    />
-
-    <label
-      htmlFor="imageUpload"
-      style={{
-        cursor: "pointer",
-        display: "flex",
-        alignItems: "center",
-        gap: 12,
-      }}
-    >
-      <Upload size={28} color="#B8924A" strokeWidth={2} />
-
-      <div>
-        <strong style={{ color: "#0F1F3D" }}>
-          Click to upload image
-        </strong>
-
-        <p style={{ fontSize: 12, margin: "4px 0 0", color: "#777" }}>
-          JPG, PNG or WEBP (Max 2 MB)
-        </p>
-      </div>
-    </label>
-
-    {preview && (
-      <div
-        style={{
-          marginTop: 16,
-          display: "flex",
-          alignItems: "center",
-          gap: 12,
-          padding: 10,
-          background: "#fff",
-          border: "1px solid #ddd",
-          borderRadius: 8,
-        }}
-      >
-        <img
-          src={preview}
-          alt="Selected image preview"
+  {files.length > 0 && (
+    <div style={{ marginTop: 15 }}>
+      {files.map((file, index) => (
+        <div
+          key={`${file.name}-${index}`}
           style={{
-            width: 65,
-            height: 65,
-            objectFit: "cover",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            padding: 10,
+            marginBottom: 8,
+            background: "#f5f5f5",
             borderRadius: 6,
-          }}
-        />
-
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <strong
-            style={{
-              fontSize: 13,
-              display: "block",
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-              whiteSpace: "nowrap",
-            }}
-          >
-            {fileName}
-          </strong>
-
-          <small style={{ color: "green" }}>
-            Image selected
-          </small>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => {
-            setPreview(null);
-            setFileName("");
-
-            const input = document.getElementById(
-              "imageUpload"
-            ) as HTMLInputElement;
-
-            input.value = "";
-          }}
-          style={{
-            border: "none",
-            background: "#fee2e2",
-            color: "#dc2626",
-            borderRadius: 6,
-            padding: "7px 10px",
-            cursor: "pointer",
           }}
         >
-          ✕
-        </button>
-      </div>
-    )}
-  </div>
+          <span>{file.name}</span>
+
+          <button
+            type="button"
+            onClick={() =>
+              setFiles((previous) =>
+                previous.filter((_, i) => i !== index)
+              )
+            }
+          >
+            ✕
+          </button>
+        </div>
+      ))}
+    </div>
+  )}
 </label>
                   <label>
                     Tell us briefly about your requirements
@@ -278,7 +279,11 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
   type="submit"
   disabled={loading}
 >
-  {loading ? "Sending..." : "Submit enquiry"}
+  {uploading
+    ? "Uploading Documents..."
+    : loading
+      ? "Sending Enquiry..."
+      : "Submit Enquiry"}
 </button>
 
 {error && <p style={{ color: "red" }}>{error}</p>}

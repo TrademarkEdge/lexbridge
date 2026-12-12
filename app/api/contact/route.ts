@@ -12,7 +12,7 @@ export async function POST(req: Request) {
     const enquiry_type = formData.get("enquiry_type");
     const service = formData.get("service");
     const message = formData.get("message");
-    const attachment = formData.get("attachment");
+    const attachmentsData = formData.get("attachments");
 
     if (
       typeof name !== "string" ||
@@ -32,42 +32,24 @@ export async function POST(req: Request) {
       );
     }
 
-    const allowedTypes: Record<string, string> = {
-  "image/jpeg": "jpg",
-  "image/png": "png",
-  "image/webp": "webp",
-  "application/pdf": "pdf",
-  "application/msword": "doc",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx",
-};
+    let attachments: { name: string; url: string }[] = [];
 
-    const attachments = [];
-
-    if (attachment instanceof File && attachment.size > 0) {
-      if (!allowedTypes[attachment.type]) {
-        return NextResponse.json(
-          { error: "Only JPG, PNG and WEBP images are allowed." },
-          { status: 400 }
-        );
-      }
-
-      // Maximum 5 MB
-      if (attachment.size > 2 * 1024 * 1024) {
-        return NextResponse.json(
-          { error: "Image size must be less than 5 MB." },
-          { status: 400 }
-        );
-      }
-
-      const buffer = Buffer.from(
-        await attachment.arrayBuffer()
+    try {
+      attachments = JSON.parse(
+        typeof attachmentsData === "string" ? attachmentsData : "[]"
       );
+    } catch {
+      return NextResponse.json(
+        { error: "Invalid attachment data." },
+        { status: 400 }
+      );
+    }
 
-      attachments.push({
-        filename: `attachment.${allowedTypes[attachment.type]}`,
-        content: buffer,
-        contentType: attachment.type,
-      });
+    if (!Array.isArray(attachments) || attachments.length > 20) {
+      return NextResponse.json(
+        { error: "Invalid attachments." },
+        { status: 400 }
+      );
     }
 
     const transporter = nodemailer.createTransport({
@@ -77,6 +59,26 @@ export async function POST(req: Request) {
         pass: process.env.SMTP_PASS,
       },
     });
+
+    const fileLinks = attachments
+      .map(
+        (file, index) =>
+          `File ${index + 1}: ${file.name}\n${file.url}`
+      )
+      .join("\n\n");
+
+    const htmlFiles = attachments
+      .map(
+        (file, index) => `
+          <p>
+            <strong>File ${index + 1}:</strong>
+            <a href="${file.url}" target="_blank">
+              ${file.name}
+            </a>
+          </p>
+        `
+      )
+      .join("");
 
     await transporter.sendMail({
       from: process.env.SMTP_USER,
@@ -92,16 +94,32 @@ Service: ${service}
 
 Message:
 ${message}
+
+Uploaded Documents:
+
+${fileLinks}
       `,
 
-      attachments,
+      html: `
+        <h2>New Contact Enquiry</h2>
+
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Enquiry Type:</strong> ${enquiry_type}</p>
+        <p><strong>Service:</strong> ${service}</p>
+
+        <h3>Message</h3>
+        <p>${message.replace(/\n/g, "<br>")}</p>
+
+        <h3>Uploaded Documents</h3>
+        ${htmlFiles || "<p>No documents uploaded.</p>"}
+      `,
     });
 
     return NextResponse.json({
       success: true,
       message: "Email sent successfully!",
     });
-
   } catch (error) {
     console.error("Email error:", error);
 
