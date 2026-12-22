@@ -36,7 +36,7 @@ export default function ServicesPage() {
         </div>
       </header>
 
-      <section className="hero">
+      {/* <section className="hero">
         <div className="container hero-grid">
           <div className="hero-copy">
             <p className="eyebrow">OUR PROFESSIONAL SERVICES</p>
@@ -66,7 +66,7 @@ export default function ServicesPage() {
             alt="Professionals with visible faces collaborating in an office"
           />
         </div>
-      </section>
+      </section> */}
 
       <section className="section-padding">
   <div className="container">
