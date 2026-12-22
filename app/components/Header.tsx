@@ -13,6 +13,8 @@ export default function Header() {
           <Link href="/">Home</Link>
           <Link href="/services">Services</Link>
           <Link href="/pricing">Pricing</Link>
+          <Link href="/blog">Blog</Link>
+          <Link href="/faq">FAQ</Link>
           <Link href="/#practice">Practice Areas</Link>
           <Link href="/#attorneys">For Attorneys</Link>
         </nav>

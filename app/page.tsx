@@ -109,10 +109,12 @@ export default function Home() {
             <Link href="/">Home</Link>
             <Link href="/services">Services</Link>
             <Link href="/pricing">Pricing</Link>
-            <Link href="/payment">Make a Payment</Link>
+            {/* <Link href="/payment">Make a Payment</Link> */}
             <Link href="/#practice">Practice Areas</Link>
             <Link href="/#attorneys">For Attorneys</Link>
             <Link href="/about">About</Link>            
+            <Link href="/blog">Blog</Link>            
+            <Link href="/faq">FAQ</Link>
           </nav>
 
           <Link href="/#contact" className="nav-cta">
